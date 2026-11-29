@@ -1,0 +1,9 @@
+{
+  "name": "sensor-logger",
+  "description": "Sensor Logger docs and tools for AI agents: get and read phone and watch sensor data (exports, File Server, Backups, Streams, HTTP Push, MQTT, Sandbox), run participant Studies, and write Bluetooth sensor decoders.",
+  "author": { "name": "Kelvin Choi", "url": "https://www.tszheichoi.com/sensorlogger" },
+  "homepage": "https://www.tszheichoi.com/sensorlogger",
+  "repository": "https://github.com/tszheichoi/awesome-sensor-logger",
+  "license": "MIT",
+  "keywords": ["sensor-logger", "sensors", "accelerometer", "gps", "imu", "bluetooth", "mqtt", "data-analysis", "research"]
+}

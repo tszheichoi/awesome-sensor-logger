@@ -3,6 +3,7 @@
 This repository contains a collection of tools, resources and sample code to use alongside the Sensor Logger app.
 
 - [The Sensor Logger App](#the-sensor-logger-app)
+- [Use Sensor Logger with AI Agents](#use-sensor-logger-with-ai-agents)
 - [Performing Cross-Platform Analysis?](#performing-cross-platform-analysis)
 - [Getting Started with Data Analysis](#getting-started-with-data-analysis)
   - [Recommended Tools](#recommended-tools)
@@ -34,6 +35,7 @@ This repository contains a collection of tools, resources and sample code to use
     - [Example After Post-processing Ruuvi Tag Reported Values](#example-after-post-processing-ruuvi-tag-reported-values)
 - [Live Data Streaming](#live-data-streaming)
   - [Setting Up Server](#setting-up-server)
+- [Studies](#studies)
 - [Further Use Cases and Applications](#further-use-cases-and-applications)
   - [Published Research](#published-research)
   - [Software Directory](#software-directory)
@@ -87,6 +89,25 @@ Learn more and download Sensor Logger at www.tszheichoi.com/sensorlogger.
 | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 | [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="50">](https://play.google.com/store/apps/details?id=com.kelvin.sensorapp&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1) | [<img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-example-preferred_2x.png" height="50">](https://apps.apple.com/app/id1531582925) |
 
+## Use Sensor Logger with AI Agents
+
+This repository is also a plugin for Claude Code. It gives agents these docs plus skills for getting and reading your data, running Studies and writing Bluetooth decoders:
+
+```
+/plugin marketplace add tszheichoi/awesome-sensor-logger
+/plugin install sensor-logger@awesome-sensor-logger
+```
+
+Then ask, for example, "plot the accelerometer from this recording", "send my phone's data to my server" or "write a decoder for my Bluetooth thermometer".
+
+For Codex, Grok and other agents that support skills, copy the [skills](skills) into your skills folder:
+
+```
+git clone https://github.com/tszheichoi/awesome-sensor-logger
+mkdir -p ~/.agents/skills
+cp -r awesome-sensor-logger/skills/* ~/.agents/skills/
+```
+
 ## Performing Cross-Platform Analysis
 
 If you are performing cross-platform analysis using Sensor Logger, please beware of some minor unit differences and some important coordinate system differences between iOS and Android. Depending on your analysis, you may have to multiply values by a negative sign. See the [Units Reference](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/UNITS.md) and the [Coordinates Reference](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/COORDINATES.md).
@@ -107,11 +128,13 @@ Python is recommended for analysing the outputs from Sensor Logger. For interact
 - Folium / Leaflet.js for geospatial visualisation
 - Dash / Flask for data streaming
 
+For R, the CRAN package [actiread](https://cran.r-project.org/package=actiread) reads Sensor Logger zip exports, and [actisensorlog](https://cran.r-project.org/package=actisensorlog) builds on it to summarise location data.
+
 ### Understanding Timestamps
 
 All exported data have synchronised timestamps, meaning they can be cross-referenced. However, they **do not necessarily align** due to varied sampling rates. This is by design, so you can have the most precise timing for each sensor. If you require cross-sensor resampling, see the "Aligning and Interpolating Measurements Across Sensors" section below.
 
-- The `time` column is the UNIX epoch timestamp of the measurement as reported by the sensors in nanoseconds. By definition, these are UTC times -- whereas the filenames are in local times.
+- The `time` column is the UNIX epoch timestamp of the measurement as reported by the sensors in nanoseconds. By definition, these are UTC times. Recording folder names are also in UTC, formatted as `YYYY-MM-DD_HH-MM-SS`, and the default export file name is the recording's name followed by that UTC time.
   - You can use tools like https://www.epochconverter.com/ to convert them to readable timestamps.
   - If you use Python, some libraries may expect milliseconds instead of nanoseconds. Divide by 1000000 accordingly.
   - If you use Excel, you may want to convert it to fraction of day so that Excel can recognise it properly as datetime. To do so, divide by `1,000,000,000 * 60 * 60 * 24`, and then format the column or cell as time.
@@ -224,7 +247,7 @@ Note that older recordings will not carry all of these columns, as fields have b
 
 ### When to Use Uncalibrated Data
 
-Sensor Logger gives you the option to log raw, uncalibrated data from the accelerometer, gyroscope and magnetometer. Calibrated data is always logged. The raw stream is useful for performing lower-level post-processing or custom sensor fusion. If in doubt, _always_ use the calibrated version unless you have a good reason not to.
+Sensor Logger gives you the option to log raw, uncalibrated data from the accelerometer, gyroscope and magnetometer. By default both are logged; with Uncalibrated Only, the calibrated accelerometer, gyroscope, magnetometer and total acceleration files are not written. The raw stream is useful for performing lower-level post-processing or custom sensor fusion. If in doubt, _always_ use the calibrated version unless you have a good reason not to.
 
 ### Plotting Data
 
@@ -497,6 +520,8 @@ Sensor Logger lets you scan for, and choose to record BLE sensors, and will reco
 
 For select sensors, such as https://bthome.io/, Sensor Logger does support additional proper decoding, see https://github.com/tszheichoi/sensor-ble for more information. If you wish to help contribute more decoders, do reach out / see README in that repo.
 
+To decode any other device in the app, you can write your own decoder, see [Loading a Custom Decoder into Sensor Logger](https://github.com/tszheichoi/sensor-ble/blob/main/README.md#loading-a-custom-decoder-into-sensor-logger).
+
 You should also check out this custom-built sensor -- an example project which has been verified to work with Sensor Logger: https://github.com/mhaberler/flowsensor.
 
 ### Postprocessing Bluetooth LE sensor recordings
@@ -561,11 +586,15 @@ Decoding with https://sensorlogger.mah.priv.at/sensorlogger expands this into th
 
 ## Live Data Streaming
 
-Documentation, schema and sample code for HTTP and MQTT streaming have been moved to https://github.com/tszheichoi/awesome-sensor-logger/blob/main/PUSHING.md.
+Documentation, schema and sample code for Sensor Logger Stream, HTTP and MQTT streaming have been moved to https://github.com/tszheichoi/awesome-sensor-logger/blob/main/PUSHING.md. To access your Streams from scripts, notebooks or agents, see [Stream API](STREAM_API.md).
 
 ### Setting Up Server
 
 Instructions on various ways to setup a webserver can be found on https://github.com/tszheichoi/awesome-sensor-logger/blob/main/PUSHING.md.
+
+## Studies
+
+A Study collects recordings from other Sensor Logger users under one configuration set by the investigator. See also [Study Data Delivery](STUDY_DATA_DELIVERY.md), [Questionnaire](QUESTIONNAIRE.md) and [Study Webhooks](STUDY_WEBHOOKS.md). To download recordings from scripts, notebooks or agents, see the [Study API](STUDY_API.md).
 
 ## Further Use Cases and Applications
 
@@ -598,6 +627,19 @@ Some recently published papers citing / using Sensor Logger:
 - Choi, K. T. H. (2025). Studies: A Managed Solution for Standardized, Scalable, Privacy-First Smartphone Sensor Data Collection for Indoor Positioning Research. In Proceedings of the Workshop for Computing & Advanced Localization (WCAL) at the 2025 15th International Conference on Indoor Positioning and Indoor Navigation (IPIN), Tampere, Finland. CEUR-WS Vol-4047. https://ceur-ws.org/Vol-4047/short5.pdf
 - Vallivaara, I., Dong, Y., Duan, B., & Arslan, T. (2026). Saying Goodbyes to Rotating Your Phone: Magnetometer Calibration during SLAM — Extended Version. IEEE Journal of Indoor and Seamless Positioning and Navigation, 4, 41–52.
 - Khandakar, A., Michelson, D. G., et al. (2025). RoadSens-4M: A Multimodal Smartphone & Camera Dataset for Holistic Roadway Analysis. arXiv preprint arXiv:2510.25211.
+- Sun, B., Yang, W., Ma, G., & Na, X. (2026). Are Smartphones Viable for the V2X Transition? A Platoon-Perspective Stability Analysis under Real-World Errors. Journal of Intelligent and Connected Vehicles. https://doi.org/10.26599/JICV.2026.9210106. Dataset (CC BY 4.0, 72 h from six phones with RTK-GNSS and OBD-II ground truth): https://huggingface.co/datasets/InterestingITS/smartphone_in_vehicle_multisensor
+- Vallivaara, I., Duan, B., Dong, Y., & Arslan, T. (2025). Ancestry Tree Clustering for Particle Filter Diversity Maintenance. In 2025 International Conference on Indoor Positioning and Indoor Navigation (IPIN) (pp. 1–8). https://doi.org/10.1109/IPIN66788.2025.11212874
+- Hori, S., Arai, I., Desta, A. K., Endo, A., & Fujikawa, K. (2025). 照度・IMUデータを用いたセグメンテーショントランスフォーマーによるスマートフォンの持ち方認識手法. IPSJ SIG Technical Report, 2025-UBI-88(1), 1–6. https://naist.repo.nii.ac.jp/records/2001345
+- Kohlus, J., Nowak, F., Böhm, H., & Kagelmann, R. (2025). Technical note: Sedidetection – deriving the nature of the sediment bottom by analyzing gait data. Erdkunde, 79(3/4), 327–339. https://doi.org/10.3112/erdkunde.2025.03.10
+- Kariminejad, M. M., Mostafavi, M. A., Sharifi, M. A., & Amiri-Simkooei, A. (2025). Location-Based Services in Complex Indoor Environments via Modern Smartphone Multi-Sensor Integrated Navigation. Abstracts of the ICA, 10, 139. https://doi.org/10.5194/ica-abs-10-139-2025
+- Jadram, N., Nishikawa, Y., & Sugaya, M. (2026). Identification of Stress Location During Low-Speed Mobility Travel Using Environmental Data. Sensors, 26(6), 1859. https://doi.org/10.3390/s26061859
+- Isaia, C., Yu, L., Cai, W., & Michaelides, M. P. (2026). Axes Mapping and Sensor Fusion for Attitude-Unconstrained Pedestrian Dead Reckoning. Sensors, 26(6), 1968. https://doi.org/10.3390/s26061968
+- Garcia-Ceja, E., Alvarado-Uribe, J., Escamilla-Ambrosio, P. J., et al. (2026). A Dataset of University Students' Stress and Anxiety Levels based on Questionnaires and Wearable Sensors. Scientific Data, 13, 732. https://doi.org/10.1038/s41597-026-07085-7
+- Mohammed, B., Bird, J. J., Ihianle, I. K., Harris, M., Archenhold, G., & Xing, Y. (2026). Privacy-Preserving Ambient Sensing for Activities of Daily Living: Multimodal Radar–Thermal Human Activity Recognition and Smart Plug Appliance Recognition. Sensors, 26(16), 5066. https://doi.org/10.3390/s26165066
+- Hizeh, H., Alshaibani, A. B., Rahman, M. M. U., & Al-Naffouri, T. Y. (2026). Prayer-Gait-Auth: Smartphone IMU-based Behavioral Biometrics from Structured Islamic Prayer Movements. arXiv preprint arXiv:2608.26994.
+- Yun, Z., Du, J., Yu, Y., Liu, Z., Xiang, Z., Shangguan, L., & An, Z. (2026). AirLog: Store-Level Indoor Life Logging Made Easy. arXiv preprint arXiv:2609.31864.
+- Czybik, S., Hanfeld, P., & Rieck, K. (2026). On the Same Track: Privacy Leaks in Electric Rail Transport via Magnetic Fields. In Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS '26) (pp. 1015–1029). https://doi.org/10.1145/3830454.3846554. Dataset (TrainTrack): https://doi.org/10.5281/zenodo.22206114
+- Sulbaran Fandino, C., Kouam, A. J., & Rieck, K. (2025). Tiny Sensors, Big Threats: Assessing Motion Sensor-based Fingerprinting in Mobile Systems. In 2025 International Conference on Modeling, Analysis and Simulation of Wireless and Mobile Systems (MSWiM) (pp. 286–295). https://doi.org/10.1109/MSWIM67937.2025.11309009
 
 If you have published work using Sensor Logger, feel free to reach out or make a pull request.
 
@@ -614,6 +656,7 @@ If you have published work using Sensor Logger, feel free to reach out or make a
 - Wearable technology research
 - Pedestrian dead reckoning
   - https://github.com/IdoMatan/PDR
+  - https://github.com/scilari/ronin_for_sensorlogger (Sensor Logger-compatible fork of RoNIN neural inertial navigation)
 - Roller coaster tracking
   - https://www.tszheichoi.com/coaster
 - Sports research
