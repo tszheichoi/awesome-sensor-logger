@@ -1,0 +1,12 @@
+{
+  "name": "awesome-sensor-logger",
+  "owner": { "name": "Kelvin Choi" },
+  "metadata": { "description": "Sensor Logger docs and tools for AI agents." },
+  "plugins": [
+    {
+      "name": "sensor-logger",
+      "source": "./",
+      "description": "Get and read Sensor Logger data (exports, File Server, Backups, Streams, HTTP Push, MQTT, Sandbox), run Studies, and write Bluetooth decoders."
+    }
+  ]
+}

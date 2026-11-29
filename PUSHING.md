@@ -11,7 +11,7 @@ Sensor Logger can send data off your device while you record. You can use more t
 | Receive data on the phone | No | No | Yes, subscribe to topics and trigger Rules |
 | Connection drops | A few minutes buffered and sent later | Not buffered | Queued while disconnected |
 
-The local recording is always complete regardless of the method.
+The local recording is complete regardless of the method, unless Skip Writing is on for HTTP Push or MQTT.
 
 ## Sensor Logger Stream
 
@@ -19,7 +19,8 @@ Stream sends each recording to Sensor Logger Cloud as it is recorded, with no se
 
 - **Mission Control**: watch the recording live in any browser while it is active.
 - **Private link**: each recording gets its own link to its Stream. It is private, but anyone with the link can view it and access its data, during and after the recording. Reset the link to revoke access.
-- **Hourly files**: download the data as hourly zip files, during and after the recording, or access everything with the API.
+- **Hourly files**: download the data as hourly zip files, during and after the recording, or access everything with the [Stream API](STREAM_API.md).
+- **Images**: with Send Images on, camera images are streamed too, as rows of `Camera.csv` in the hourly files. Images larger than 4 MB (as base64) are skipped. Audio recordings are not streamed.
 
 ### What Is Kept, and for How Long
 
@@ -191,11 +192,11 @@ hostname = socket.gethostname()
 print(socket.gethostbyname(hostname))
 ```
 
-For example, if it returns `192.168.1.168`, then you want to enter `http://192.168.1.168:8000/data` in Sensor Logger. Use the "Tap to Test Pushing" button to test whether Sensor Logger can properly reach the endpoint. If you get a 200 response, then you are good to go! Start a recording as usual, and you should begin to see data being streamed in:
+For example, if it returns `192.168.1.168`, then you want to enter `http://192.168.1.168:8000/data` in Sensor Logger. Use the "Test Push" button to test whether Sensor Logger can properly reach the endpoint. If it shows "Got status: 200", then you are good to go! Start a recording as usual, and you should begin to see data being streamed in:
 
 <img width="1440" alt="Screenshot 2022-07-10 at 10 23 03" src="https://user-images.githubusercontent.com/30114997/178138947-8522be59-4c0b-4966-84ad-49416fda5fc0.png">
 
-If "Tap to Test Pushing" fails, this usually indicates a networking issue between your phone and your computer. Check that both devices are on the same network (i.e. the same WiFi). Some WiFi networks, particularly corporate or university ones, may block cross-device connections. If you've entered the URL into your phone (e.g. http://192.168.x.xxx:8000/data) and it isn't working, it is most likely being blocked by the router. Note that if you're using the Python script as is, the URL must end with /data and must not include "localhost". If you're being blocked by the router, you can try using a tool like ngrok by installing it from here and running "ngrok http 8000", then entering the resulting URL (which usually ends in ngrok-free.app) into the Sensor Logger app as the HTTP push URL (e.g. https://xxx.ngrok-free.app/data).
+If "Test Push" fails, this usually indicates a networking issue between your phone and your computer. Check that both devices are on the same network (i.e. the same WiFi). Some WiFi networks, particularly corporate or university ones, may block cross-device connections. If you've entered the URL into your phone (e.g. http://192.168.x.xxx:8000/data) and it isn't working, it is most likely being blocked by the router. Note that if you're using the Python script as is, the URL must end with /data and must not include "localhost". If you're being blocked by the router, you can try using a tool like ngrok by installing it from here and running "ngrok http 8000", then entering the resulting URL (which usually ends in ngrok-free.app) into the Sensor Logger app as the HTTP push URL (e.g. https://xxx.ngrok-free.app/data).
 
 ## MQTT Publishing
 MQTT (Message Queuing Telemetry Transport) is a lightweight messaging protocol that is widely used for IoT (Internet of Things) applications. It is more lightweight than HTTP, but requires a more involved setup. 
@@ -218,7 +219,7 @@ Copy the Broker URL, Username and Password as shown below. Make sure Use TLS is 
 
 <img width="1452" alt="Screenshot 2024-03-09 at 17 10 25" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/8d657c37-e4ed-4e08-8255-48727da7a931">
 
-To test the connection, navigate to the Web Client at the top on HiveMQ. Connect to the client via the same username and password you have just created. Then, enter the topic you have configured on Sensor Logger. It is `sensor-logger` by default. On Sensor Logger, tap "Tap to Test Publish". If successful, it should say "Message Sent". On the web client, you should see an incoming test message.  
+To test the connection, navigate to the Web Client at the top on HiveMQ. Connect to the client via the same username and password you have just created. Then, enter the topic you have configured on Sensor Logger. It is `sensor-logger` by default. On Sensor Logger, tap "Test Publish". If successful, it should say "Message sent". On the web client, you should see an incoming test message.  
 
 <img width="1544" alt="Screenshot 2024-03-09 at 17 24 38" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/7d77c471-e2bc-468a-8e82-46e1d0b90276">
 
@@ -235,7 +236,7 @@ EMQX Cloud works very similarly to HiveMQ Cloud, and also provides a generous fr
 Copy the Broker URL, Username and Password as shown below. Make sure Use TLS is toggled on. You can change the topic name as you wish. The default is `sensor-logger`. 
 <img width="866" alt="Screenshot 2024-03-28 at 16 47 24" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/a88ac1da-0fa5-4a0e-ab27-bdbcea0c7328">
 
-To test the connection, navigate to the Online Test section in the sidebar and enter the Topic the same as that configured in Sensor Logger. Then click Subscribe. On Sensor Logger, tap "Tap to Test Publish". If successful, it should say "Message Sent". On the web client, you should see an incoming test message.  
+To test the connection, navigate to the Online Test section in the sidebar and enter the Topic the same as that configured in Sensor Logger. Then click Subscribe. On Sensor Logger, tap "Test Publish". If successful, it should say "Message sent". On the web client, you should see an incoming test message.  
 
 ### Setting Up a Local Broker
 You can also run EMQX locally if you do not want to use one of the managed cloud services. In this case, unless you expose your IP address, Sensor Logger should be on the same local network as your machine. 
@@ -257,6 +258,7 @@ Once you have setup your broker, you can toggle "Enable MQTT Publish" on and sta
     messageId: 0,
     sessionId: "identifier",
     deviceId: "identifier",
+    userId: "identifier",
     payload: [
         {
             "name": "accelerometer",
@@ -355,7 +357,7 @@ type Message = {
   messageId: number;
   sessionId: string;
   deviceId: string;
-  userId: string;
+  userId?: string; // only in an active Study
   payload: SensorReading[];
 };
 
@@ -373,7 +375,9 @@ type SensorReading =
   | WristMotionReading
   | PedometerReading
   | HeadphoneReading
-  | AnnotationReading;
+  | AnnotationReading
+  | CameraReading
+  | MqttReading;
 
 type MicrophoneReading = {
   name: "microphone";
@@ -409,7 +413,7 @@ type XYZReading = {
     | "gyroscope"
     | "accelerometer"
     | "gravity"
-    | "magnetometer";
+    | "totalacceleration";
   time: number;
   values: {
     z: number;
@@ -557,6 +561,27 @@ type AnnotationReading = {
   values: {
     text: string;
     millisecond_press_duration: number;
+  };
+};
+
+// Only when Send Images is on, with the camera in Images or Snapshot mode.
+type CameraReading = {
+  name: "camera";
+  time: number;
+  values: {
+    image: string; // base64 JPEG
+    imageFormat: "jpg";
+  };
+};
+
+// Messages received through MQTT Subscription. Sent by HTTP Push and Stream,
+// never re-published over MQTT.
+type MqttReading = {
+  name: "mqtt";
+  time: number;
+  values: {
+    topic: string;
+    message: string; // base64
   };
 };
 ```

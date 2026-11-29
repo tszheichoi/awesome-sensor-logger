@@ -2,7 +2,7 @@
 ## Overview
 Studies allow you, as the investigator, to collect data from other Sensor Logger users seamlessly. There are three ways data can be delivered back to the investigator.
 
-1. **Sensor Logger Cloud**: Most seamless and with zero setup. Data is securely uploaded to our server for you to download later. Data is retained for up to 90 days. Only you as the Study investigator have access to the participants' recordings. This is the recommended way for most Sensor Logger users. 
+1. **Sensor Logger Cloud**: Most seamless and with zero setup. Data is securely uploaded to our server for you to download later. Data is kept until 90 days after the Study ends. Only you as the Study investigator have access to the participants' recordings. This is the recommended way for most Sensor Logger users. 
 2. **Bring Your Own Bucket**: Participants still benefit from one-tap upload, but data is uploaded directly to your S3-compatible storage bucket. No user data goes through our servers in this case. You only need to provide Sensor Logger with write-access to this bucket. You will have to keep track of and download uploaded recordings yourself. Use this only if you have specific data governance requirements. 
 3. **Manual**: You provide participants with instructions on how to upload their data. The least seamless option of the three. 
 

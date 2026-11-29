@@ -51,7 +51,7 @@ See the [Coordinates Reference](https://github.com/tszheichoi/awesome-sensor-log
 
 ## Pedometer
 
-- `steps` is an integer.
+- `steps` is an integer: the total steps since the recording started, so the last value is the total. Do not sum the column.
 
 ## Activity
 

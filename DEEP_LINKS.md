@@ -2,6 +2,8 @@
 
 Sensor Logger supports deep links via the `sensorlogger://` URL scheme. These work with iOS Shortcuts, Android Tasker, NFC tags, and any app that can open a URL.
 
+Links also work as web links: replace `sensorlogger://` with `https://sensorlogger.app/link/`, for example `https://sensorlogger.app/link/annotate/pothole`. Web links are clickable in places that don't accept custom schemes, such as emails and chat apps.
+
 ## Recording
 
 | URL | Description |
@@ -18,7 +20,7 @@ All three navigate to the Logger screen.
 |-----|-------------|
 | `sensorlogger://annotate/pothole` | Record an annotation with text "pothole". |
 
-A recording must already be in progress. If not, an alert is shown. If no text is provided, an alert is shown. Navigates to the Logger screen on success. From Version 1.59.
+A recording must already be in progress. If not, an alert is shown. If no text is provided (`sensorlogger://annotate`), the annotation prompt opens so you can type one. The annotation is timestamped when the link was opened.
 
 **Notes:**
 - Commas in annotation text are automatically stripped to ensure CSV export compatibility.
@@ -56,7 +58,7 @@ You can chain config + start to programmatically change settings and begin recor
 |-----|-------------|
 | `sensorlogger://decoder/{url}` | Open the Add Custom Decoder prompt with `{url}` pre-filled. |
 
-From Version 1.68. `{url}` is the raw URL of a [custom decoder file](https://github.com/tszheichoi/sensor-ble/blob/main/README.md#loading-a-custom-decoder-into-sensor-logger). For security reasons, nothing is added until you explicitly tap **OK**. Not available whilst in a Study.
+`{url}` is the raw URL of a [custom decoder file](https://github.com/tszheichoi/sensor-ble/blob/main/README.md#loading-a-custom-decoder-into-sensor-logger). For security reasons, nothing is added until you explicitly tap **OK**.
 
 URL-encode the address with `encodeURIComponent(url)` in JavaScript or `urllib.parse.quote(url, safe="")` in Python, for example:
 
