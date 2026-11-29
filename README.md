@@ -91,7 +91,7 @@ Learn more and download Sensor Logger at www.tszheichoi.com/sensorlogger.
 
 If you are performing cross-platform analysis using Sensor Logger, please beware of some minor unit differences and some important coordinate system differences between iOS and Android. Depending on your analysis, you may have to multiply values by a negative sign. See the [Units Reference](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/UNITS.md) and the [Coordinates Reference](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/COORDINATES.md).
 
-> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ will eliminate a lot of convention differences between iOS and Android. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information.
+> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ will eliminate a lot of convention differences between iOS and Android. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information.
 
 ## Getting Started with Data Analysis
 
@@ -116,7 +116,7 @@ All exported data have synchronised timestamps, meaning they can be cross-refere
   - If you use Python, some libraries may expect milliseconds instead of nanoseconds. Divide by 1000000 accordingly.
   - If you use Excel, you may want to convert it to fraction of day so that Excel can recognise it properly as datetime. To do so, divide by `1,000,000,000 * 60 * 60 * 24`, and then format the column or cell as time.
 - The `seconds_elapsed` column is the number of seconds since you tapped the Start Recording button. Note that some entries could be negative, meaning the measurements were made _before_ the start of the recording, but are reported by your phone _after_ the tap due to buffering or caching.
-- Optionally, you can _enable human readable timestamps_ to be logged alongside all your data. To toggle this, go to settings by tapping on the gear icon on the Logger Screen. Then navigate to Recording & Workflow and scroll to the bottom.
+- Optionally, you can _enable human readable timestamps_ to be logged alongside all your data. To toggle this, go to settings by tapping on the gear icon on the Logger Screen. Then navigate to Timestamps.
 
 Please note that the accuracy of timestamps relies on accurate system timestamps. Please make sure your phone’s time is accurate to ensure physically correct timestamps. If your phone changes time zone mid-recording, it may also lead to unpredictable behaviour.
 

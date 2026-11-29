@@ -17,7 +17,7 @@ Sensor Logger is a cross-platform app available on both iOS (iPhone, Apple Watch
 
 > 💡: **New in Version 1.55**: Introducing **Sensor Zoo**, which provides transparent, cross-platform sensor fusion algorithms: orientation filters (Complementary, Madgwick, Mahony, EKF), step counters, and a tilt-compensated compass. Every algorithm is fully inspectable, benchmarked against public datasets, and produces consistent results across iOS and Android. No proprietary APIs. No surprises. See https://github.com/tszheichoi/sensor-zoo. 
 
-> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ will mostly eliminate the differences listed below. This is _turned off_ by default to maintain backwards compatibility. But if you are building a new analysis pipeline, it is suggested that you toggle this on, especially if you are using the Studies feature with participants across platforms. Toggling this setting makes iOS (iPhone, Apple Watch & AirPods) values conform to Android conventions. Adjusting this setting on Android has no effect. For the plots and demonstrations below, data was taken from the three pictured phones.
+> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ will mostly eliminate the differences listed below. This is _turned off_ by default to maintain backwards compatibility. But if you are building a new analysis pipeline, it is suggested that you toggle this on, especially if you are using the Studies feature with participants across platforms. Toggling this setting makes iOS (iPhone, Apple Watch & AirPods) values conform to Android conventions. Adjusting this setting on Android has no effect. For the plots and demonstrations below, data was taken from the three pictured phones.
 
 ![IMG_0012](https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/4d590cdc-0167-4135-978d-a466afc9b30f)
 
@@ -41,7 +41,7 @@ If **Standardise Units & Frames** is toggled on, Sensor Logger will conform to t
 
 <img width="1387" alt="orientation" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/d19898b4-7959-4746-8793-04ac610134a4">
 
-> 💡: **In Version 1.51**: Prior to this version, toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ only affected the euler angles. Since this version, the quaternions are also consistently flipped on iOS.
+> 💡: **In Version 1.51**: Prior to this version, toggling **Standardise Units & Frames** under _Settings > Standardisation_ only affected the euler angles. Since this version, the quaternions are also consistently flipped on iOS.
 
 > 💡: **In Version 1.63**: Orientation standardisation now covers the Apple Watch and AirPods consistently.
 

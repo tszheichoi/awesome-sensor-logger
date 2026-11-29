@@ -605,7 +605,7 @@ Everything is sent as a direct message to the recipient, never broadcast to a ch
 **Sensor summary**
 
 ```
-[12:34:56] 📍51.5007,-0.1246 75m 1.3m/s | hr:74 | acc:0.12(pk 2.4) | gyr:0.5 | baro:1013hPa | mic:-30dB | lux:120 | steps:1234 | bat:85% | hdg:274° | ori:r12,p-5,y115 | mag:47µT | grav:0.1,9.8,-0.3 | 842pts/9sens
+[12:34:56] 📍51.5007,-0.1246 75m 1.3m/s | hr:74 | acc:0.12(pk 2.4) | gyr:0.5 | baro:1013hPa | bat:85% | hdg:274° | 842pts/7sens
 ```
 
 | Field | Sensor | Value |
@@ -625,7 +625,7 @@ Everything is sent as a direct message to the recipient, never broadcast to a ch
 | `grav:x,y,z` | Gravity | Latest gravity vector |
 | `Npts/Msens` | All | Samples in the interval, and how many sensors sent them |
 
-A field appears only if its sensor is enabled and reported during the interval. If the message would be too long, fields are dropped from the end.
+A field appears only if its sensor is enabled and reported during the interval, except `📍`, which repeats the last fix. If the message would be too long, fields are dropped from the end.
 
 **Annotation and Rule Engine notification**
 
@@ -643,7 +643,7 @@ A standard `POSITION_APP` packet with latitude, longitude, altitude, time, speed
 
 ### Good to Know
 
-- **Delivery is not guaranteed.** "Last Sent" means the message reached your radio, not the recipient. Messages are not queued or retried, so one that comes due while the radio is off or out of range is lost.
+- **Delivery is not guaranteed.** "Last Sent" means the message reached your radio, not the recipient. Sensor Logger does not queue or resend messages, so one that comes due while the radio is disconnected, or the recipient is out of range, can be lost.
 - **Privacy.** Text messages can only be read by the recipient once the two radios have exchanged keys. Positions are encrypted with the channel key only, so on the default public channel anyone in range can read them.
 - **Meshtastic app.** It can stay connected to the same radio on the same phone. If Sensor Logger cannot connect, disconnect the radio in the Meshtastic app first.
 - **Exported configuration.** The Meshtastic settings are included, except the paired radio, which stays on the phone.
