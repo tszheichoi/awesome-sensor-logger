@@ -6,8 +6,8 @@ Sample ready-made mini games and experiments can be found at https://sensorlogge
 
 ## Protocol
 
-- **Available:** accelerometer, gyroscope, orientation, magnetometer and barometer at up to about 100 Hz; vibration; a name shown on the phone. Several phones can join one session.
-- **Not currently available:** location, microphone, camera, other sensors.
+- **Available:** accelerometer, gyroscope, orientation, magnetometer, gravity, compass and barometer at up to about 100 Hz; location, microphone loudness, pedometer, activity, headphone motion, light, hinge angle, battery and brightness at lower rates; vibration; a name shown on the phone. Several phones can join one session.
+- **Not currently available:** audio, camera, other sensors.
 
 ### Connecting
 
@@ -41,12 +41,25 @@ The phone silently ignores anything else, so confirm a command took effect from 
 | `magnetometer`  | `x y z`                      | µT, calibrated                                                              |
 | `orientation`   | `qw qx qy qz roll pitch yaw` | Quaternion; angles in radians                                               |
 | `barometer`     | `pressure relativeAltitude`  | hPa; metres since the Sandbox screen opened. Updates far slower than 100 Hz |
+| `gravity`       | `x y z`                      | m/s²                                                                        |
+| `compass`       | `magneticBearing`            | Degrees                                                                     |
+| `light`         | `lux`                        | Android only. About 10 Hz                                                   |
+| `hinge`         | `angle`                      | Degrees, on foldable phones. Sent when it changes                           |
+| `location`      | See [Units](UNITS.md#location) | About 1 Hz. Coordinates Cloaking is not applied                           |
+| `pedometer`     | `steps`                      | Steps since streaming started                                               |
+| `activity`      | `activity confidence`        | Strings. Sent when the activity changes                                     |
+| `headphone`     | See [Units](UNITS.md#headphone) | iOS only, with supported headphones. Acceleration in m/s²                |
+| `microphone`    | `dBFS`                       | Loudness only, no audio. About 10 Hz                                        |
+| `battery`       | See [Units](UNITS.md#battery) | About 1 Hz. `batteryState` is a string and `lowPowerMode` a boolean        |
+| `battery_temp`  | `temperature`                | °C. Android only. About 1 Hz                                                |
+| `brightness`    | `brightness`                 | 0 to 1. About 1 Hz                                                          |
 
 ### Good to Know
 
 - The phone only connects through the public PeerJS cloud server (`0.peerjs.com`), so a custom PeerServer won't work.
 - Samples can arrive out of order; sort by `timestamp`. Timestamps come from each phone's own clock.
 - Sampling rates depend on the hardware.
+- The phone asks for permission the first time `start` names `location`, `microphone`, `pedometer`, `activity` or `headphone`. A sensor that is refused, or that the phone doesn't have, sends nothing and no error.
 - If the connection drops, the phone reconnects once. The reconnect arrives as a new connection with nothing streaming, so send `start` again.
 - Restarting the host means a new peer ID, so every phone must scan again. To change sensors, send `start` instead.
 - Assume the stream stops if the phone is backgrounded or locked, and the Sandbox screen doesn't prevent auto-lock.
@@ -104,7 +117,8 @@ import QRCode from "qrcode";
 Object.assign(globalThis, webrtc);
 // PeerJS checks for WebRTC on load, so import it after the polyfill
 const { Peer } = (await import("peerjs")).default;
-const ALLOWED = "accelerometer,gyroscope,orientation,magnetometer,barometer";
+const ALLOWED =
+  "accelerometer,gyroscope,orientation,magnetometer,barometer,gravity,compass,light,hinge,location,pedometer,activity,headphone,microphone,battery,battery_temp,brightness";
 const SENSORS = process.argv[2].split(",");
 if (!SENSORS.every((s) => ALLOWED.split(",").includes(s)))
   throw new Error(`sensors: ${ALLOWED}`);
@@ -157,7 +171,7 @@ node -e 'require("qrcode").toString(process.argv[1], { type: "utf8" }).then(cons
 
 ### Reading Data
 
-Expect about 100 lines per second per sensor per phone. Don't read `stream.jsonl` whole.
+Expect up to about 100 lines per second per sensor per phone. Don't read `stream.jsonl` whole.
 
 | Need             | Use                                                                                                                                                                                            |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
