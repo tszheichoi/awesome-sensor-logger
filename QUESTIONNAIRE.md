@@ -67,9 +67,9 @@ If your questionnaire has signatures, they will appear in a separate column with
 
 <img width="1133" alt="signature" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/6c6be467-8b8c-4271-b501-e92b01977fcd">
 
-If you click the "Download Questionnaire" button, then all the answers will be packaged into a CSV. The CSV will be of the following format, where each row is one recording, and the `Questionnaire` column is a json string. Note that signatures, if any, are excluded from this CSV. 
+If you click the "Download Table" button, then all the answers will be packaged into a CSV. The CSV will be of the following format, where each row is one recording, and the `Questionnaire` column is a json string. Note that signatures, if any, are excluded from this CSV. 
 
-|Download                           |Size     |Questionnaire                                              |Uploader ID|
+|File Name                          |Size     |Questionnaire                                              |Uploader ID|
 |-----------------------------------|---------|-----------------------------------------------------------|-----------|
 |Recording_2-2024-04-23_22-15-51.zip|158.40 kB|{"Age":"23","Name":"John","Email":"anotherEmail@email.com"}|Study Owner|
 |Recording_1-2024-04-23_22-15-30.zip|148.31 kB|{"Age":"33","Name":"Kelvin","Email":"test@test.com"}       |Study Owner|
@@ -98,7 +98,7 @@ df = pd.concat([df.drop(columns=['Questionnaire']), unpacked], axis=1)
 
 This yields a Dataframe of the following structure.
 
-|Download                           |Size     |Uploader ID|Age|Name  |Email                 |
+|File Name                          |Size     |Uploader ID|Age|Name  |Email                 |
 |-----------------------------------|---------|-----------|---|------|----------------------|
 |Recording_2-2024-04-23_22-15-51.zip|158.40 kB|Study Owner|23 |John  |anotherEmail@email.com|
 |Recording_1-2024-04-23_22-15-30.zip|148.31 kB|Study Owner|33 |Kelvin|test@test.com         |

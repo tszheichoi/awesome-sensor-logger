@@ -20,7 +20,7 @@ While the directions of the axes are the same across platforms, **there is a neg
 
 Accordingly, the Gravity sensor is also different by a negative sign between iOS and Android. When you place your phone flat on a table, the gravity vector points in `-z` on iOS and `+z` on Android. 
 
-> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ will eliminate this difference by automatically converting values logged on iOS to the Android convention. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information. 
+> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ will eliminate this difference by automatically converting values logged on iOS to the Android convention. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information. 
 
 ## Acceleration on Apple Watch & AirPods
 Acceleration data from the Apple Watch follows the same convention as the iPhone. The acceleration values from the Headphone motion sensor follow the following convention. 
@@ -29,7 +29,7 @@ Acceleration data from the Apple Watch follows the same convention as the iPhone
 
 *Source: <https://developer.apple.com/documentation/coremotion/cmheadphonemotionmanager>*
 
-This photo below roughly aligns the coordinates for all three Apple devices. The coordinate system across the three pictured devices is always the same and consistent. Note this refers to the device-local axes only, and does not mean the devices share a common world reference frame for orientation. As such, it is safe to compare and perform data fusion amongst measurements from these devices. However, they collectively are inconsistent with Android's coordinate system, as noted in the previous section. Toggling "Standardise Units & Frames" under _Settings > Sensor Configuration_ will convert _all measurements from Apple Watch and AirPods_ to Android's convention. Also note that the [units](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/UNITS.md) of acceleration vary across iPhone, Apple Watch and AirPods if "Standardise Units & Frames" is not toggled on. 
+This photo below roughly aligns the coordinates for all three Apple devices. The coordinate system across the three pictured devices is always the same and consistent. Note this refers to the device-local axes only, and does not mean the devices share a common world reference frame for orientation. As such, it is safe to compare and perform data fusion amongst measurements from these devices. However, they collectively are inconsistent with Android's coordinate system, as noted in the previous section. Toggling "Standardise Units & Frames" under _Settings > Standardisation_ will convert _all measurements from Apple Watch and AirPods_ to Android's convention. Also note that the [units](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/UNITS.md) of acceleration vary across iPhone, Apple Watch and AirPods if "Standardise Units & Frames" is not toggled on. 
 
 <img width="977" alt="Screenshot 2024-03-07 at 00 39 40" src="https://github.com/tszheichoi/awesome-sensor-logger/assets/30114997/ce79333d-75f5-4b83-a8fd-3c87c15222dd">
 
@@ -66,4 +66,4 @@ Due to legacy reasons and backwards compatibility reasons, there are some key di
 
 Further, on Android, there are additional Orientations you can log with various trade-offs. See https://github.com/tszheichoi/awesome-sensor-logger/blob/main/ORIENTATION.md. 
 
-> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ will eliminate 2 and 3 by automatically converting values logged on iOS to the Android convention. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information. 
+> 💡: **New in Version 1.29**: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ will eliminate 2 and 3 by automatically converting values logged on iOS to the Android convention. See [this](https://github.com/tszheichoi/awesome-sensor-logger/blob/main/CROSSPLATFORM.md) for more information. 

@@ -28,7 +28,7 @@ See the [Coordinates Reference](https://github.com/tszheichoi/awesome-sensor-log
   - On iOS, this is in [standard gravity](https://en.wikipedia.org/wiki/Standard_gravity) (g), when "Standardise Units & Frames" is off (default). The unit is ms<sup>-2</sup> when "Standardise Units & Frames" is on.
   - On Android, this is in meters per second squared (ms<sup>-2</sup>).
 
-> 💡: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ removes all platform-dependent units and coordinate systems differences.
+> 💡: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ removes all platform-dependent units and coordinate systems differences.
 
 ## Gravity
 
@@ -139,7 +139,7 @@ For more information about the audio file, see https://github.com/tszheichoi/awe
 - `devicelocation` can be left or right.
 - `rotationRateX`, `rotationRateY` and `rotationRateZ`, in radians per second (rad/s). (_Note: New in version 1.30_)
 
-> 💡: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ removes all platform-dependent units and coordinate systems differences.
+> 💡: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ removes all platform-dependent units and coordinate systems differences.
 
 ## Heartrate
 
@@ -153,7 +153,7 @@ For more information about the audio file, see https://github.com/tszheichoi/awe
 - `quaternionW`, `quaternionX`, `quaternionY` and `quaternionZ`, dimensionless.
 - `pitch`, `roll` and `yaw`, in radians. (New since version 1.44)
 
-> 💡: Toggling **Standardise Units & Frames** under _Settings > Sensor Configuration_ removes all platform-dependent units and coordinate systems differences.
+> 💡: Toggling **Standardise Units & Frames** under _Settings > Standardisation_ removes all platform-dependent units and coordinate systems differences.
 
 ## WatchBarometer
 
@@ -196,8 +196,8 @@ Note in particular that `altitude` is the height above mean sea level on the wat
 
 ## WiFi
 
-- `ssid` is the name of the WiFi network.
-- `bssid` is the MAC address.
+- `SSID` is the name of the WiFi network.
+- `BSSID` is the MAC address.
 - `frequency` is the network frequency.
 - `level` is the signal strength in dBm.
 - `capabilities` is a string listing the advertised capabilities of the network (e.g. supported authentication and encryption schemes).

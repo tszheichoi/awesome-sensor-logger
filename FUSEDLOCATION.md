@@ -8,7 +8,7 @@ Your phone employs several methods to measure and report your location. The prim
 
 By default, Sensor Logger reports fused location, a combination of GPS, cellular network-based data and other sources. It's important to note that this fusion is managed by the operating system, not Sensor Logger itself. While this fusion algorithm generally produces accurate results, there may be instances where it doesn't make the correct decision or where you prefer to analyze location data from one specific source.
 
-In the Android version of Sensor Logger, you have the option to enable additional location data before fusion alongside the fused location. To do this, simply tap the settings icon located next to the "Start Recording" button and navigate to "Recording & Workflow." From there, you can toggle on "Additional Location Data." Enabling this option results in the creation of two additional CSV files, one for GPS-only location and another for network-only location.
+In the Android version of Sensor Logger, you have the option to enable additional location data before fusion alongside the fused location. To do this, simply tap the settings icon located next to the "Start Recording" button and navigate to "Sensor Configuration." From there, you can toggle on "Additional Location Data." Enabling this option results in the creation of two additional CSV files, one for GPS-only location and another for network-only location.
 
 To illustrate the distinction between fused, network-only, and GPS-only location data, consider the sample data collected using Sensor Logger on a roller coaster at Dreamland Margate:
 
