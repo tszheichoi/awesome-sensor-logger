@@ -91,6 +91,8 @@ Learn more and download Sensor Logger at www.tszheichoi.com/sensorlogger.
 
 ## Use Sensor Logger with AI Agents
 
+### Skills
+
 This repository is also a plugin for Claude Code. It gives agents these docs plus skills for getting and reading your data, running Studies and writing Bluetooth decoders:
 
 ```
@@ -98,15 +100,17 @@ This repository is also a plugin for Claude Code. It gives agents these docs plu
 /plugin install sensor-logger@awesome-sensor-logger
 ```
 
-Then ask, for example, "plot the accelerometer from this recording", "send my phone's data to my server" or "write a decoder for my Bluetooth thermometer".
-
-For Codex, Grok and other agents that support skills, copy the [skills](skills) into your skills folder:
+Then ask, for example, "plot the accelerometer from this recording", "send my phone's data to my server" or "write a decoder for my Bluetooth thermometer". For Codex, Grok and other agents that support skills, copy the [skills](skills) into your skills folder:
 
 ```
 git clone https://github.com/tszheichoi/awesome-sensor-logger
 mkdir -p ~/.agents/skills
 cp -r awesome-sensor-logger/skills/* ~/.agents/skills/
 ```
+
+### Chat Apps (MCP)
+
+You can also connect Sensor Logger directly to ChatGPT, Claude, or any MCP-compatible chat app with no login or code required. Add the following URL as a custom MCP connector, with no authentication: https://mcp.sensorlogger.app/mcp. Once connected, scan the QR code shown in chat using Sensor Logger to stream live sensor data, trigger instant haptic buzzes, or generate 1-tap recording setups. See https://sensorlogger.app/sandbox for some example things to try. 
 
 ## Performing Cross-Platform Analysis
 
